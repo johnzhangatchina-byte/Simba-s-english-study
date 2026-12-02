@@ -1655,6 +1655,7 @@
   }
 
   function leaveGameChrome() {
+    if (window.FpsLesson && window.FpsLesson.stop) window.FpsLesson.stop();
     cancelPlay();
     stopWalkFrames();
     stopIdleGestures();
@@ -1742,6 +1743,12 @@
   function startLesson(lesson, opts) {
     opts = opts || {};
     if (!lesson) return;
+    if (lesson.id === "p1-w01-wed" && window.FpsLesson) {
+      if (window.FpsLesson.stop) window.FpsLesson.stop();
+      window.FpsLesson.start(lesson, opts);
+      return;
+    }
+    if (window.FpsLesson && window.FpsLesson.stop) window.FpsLesson.stop();
     preload();
     const api = S();
     if (api && api.cancelRec) api.cancelRec();
@@ -1761,6 +1768,7 @@
 
   function openHub(opts) {
     opts = opts || {};
+    if (window.FpsLesson && window.FpsLesson.stop) window.FpsLesson.stop();
     preload();
     const api = S();
     if (api && api.cancelRec) api.cancelRec();
@@ -2151,8 +2159,8 @@
 
     html += '<button type="button" class="game-sample-card" data-act="game-open-p1-w01-wed">';
     html += '<img src="images/game/simba-portrait.webp" alt="辛巴">';
-    html += '<div><span class="tag">新互动试玩</span><strong>试玩新一天 · 认识小队</strong>';
-    html += "<span>走路见面、选择队友、更大的游戏画面</span></div></button>";
+    html += '<div><span class="tag">新互动试玩</span><strong>试玩新一天 · 第一人称营地</strong>';
+    html += "<span>像游戏一样环顾、走近队友，练习十句英语</span></div></button>";
 
     html += '<div class="game-continue">';
     html += '<div class="cont-art"><img src="' + map + '" alt=""></div><div class="cont-body">';
@@ -2196,7 +2204,7 @@
       html += '<button type="button" class="game-day type-' + esc(l.type) + (isDone ? " done" : "") +
         (isNext ? " next" : "") + '" data-act="game-open-' + esc(l.id) + '">';
       html += '<span class="dow">' + esc(l.dayZh) + "</span>";
-      html += '<span class="ttl">' + esc(l.id === "p1-w01-tue" ? "小队集合" : (l.id === "p1-w01-wed" ? "认识小队（试玩）" : l.titleZh)) + "</span>";
+      html += '<span class="ttl">' + esc(l.id === "p1-w01-tue" ? "小队集合" : (l.id === "p1-w01-wed" ? "认识小队（第一人称）" : l.titleZh)) + "</span>";
       html += '<span class="tag">' + (isDone ? "已完成 ★" : esc(TYPE_ZH[l.type] || "开始")) + "</span>";
       html += "</button>";
     });
@@ -2208,6 +2216,10 @@
   }
 
   function render() {
+    if (window.FpsLesson && window.FpsLesson.isActive && window.FpsLesson.isActive()) {
+      window.FpsLesson.render();
+      return;
+    }
     const app = document.getElementById("app");
     if (!app) return;
     document.body.classList.add("game-open");
@@ -2244,6 +2256,10 @@
   }
 
   function afterRender() {
+    if (window.FpsLesson && window.FpsLesson.isActive && window.FpsLesson.isActive()) {
+      window.FpsLesson.afterRender();
+      return;
+    }
     if (game.screen === "play" || game.screen === "done") placeAll();
     if (game.screen === "play") {
       if (game.phase === "navigate" || game.phase === "interact" || game.phase === "invite" || game.phase === "choose" || game.phase === "choose-first") armHint();
@@ -2256,6 +2272,10 @@
   }
 
   function onAct(act) {
+    if (window.FpsLesson && window.FpsLesson.isActive && window.FpsLesson.isActive()) {
+      const handled = window.FpsLesson.onAct(act);
+      if (handled !== false) return handled;
+    }
     const api = S();
     const state = api ? api.getState() : null;
     if (act === "game-year" || act === "today-year") {
@@ -2401,6 +2421,11 @@
   }
 
   function preview(kind, lessonId) {
+    if (window.FpsLesson && (kind === "wed" || kind === "fps" || kind === "fp" || kind === "look" || kind === "yard" || kind === "phone" || kind === "tablet" || lessonId === "p1-w01-wed")) {
+      window.FpsLesson.preview(kind === "wed" || kind === "fps" ? "yard" : kind);
+      return;
+    }
+    if (window.FpsLesson && window.FpsLesson.stop) window.FpsLesson.stop();
     document.body.classList.add("game-open");
     document.body.classList.remove("today-open");
     const api = S();

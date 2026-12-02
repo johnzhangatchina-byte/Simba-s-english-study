@@ -1,7 +1,7 @@
 {
   "product": "小队电台英语",
   "version": 3,
-  "cacheVersion": "simba-squad-v9",
+  "cacheVersion": "simba-squad-v10",
   "learnerDefaultName": "Simba",
   "noteZh": "课文只用小队、地图、方向和沟通用语，不打开《三角洲行动》游戏。该游戏在中国区 App Store 当前为 18+。",
   "phases": [
@@ -245,27 +245,34 @@
       "dayZh": "周三",
       "type": "weekday",
       "titleZh": "认识小队（练）",
-      "introZh": "今天学五句话，大约十二到十五分钟。主题是认识小队。",
+      "introZh": "今天用第一人称在营地里走一走、看一看，练习十句英语。左右滑动就能环顾，点发光的目标靠近队友。靠近了才开始说话。",
       "image": "images/ready.webp",
       "phrases": [
         {
-          "id": "p1-w01-wed-p0",
-          "en": "I'm ready.",
-          "zh": "我准备好了。",
-          "cue": "举手",
-          "image": "images/ready.webp",
-          "audio": "audio/p1-w01-wed-0-i-m-ready.mp3"
+          "id": "p1-w01-wed-fp0",
+          "en": "Hello.",
+          "zh": "你好。",
+          "cue": "对着电台问好",
+          "image": "images/hello.webp",
+          "audio": "audio/p1-w01-mon-0-hello.mp3"
         },
         {
-          "id": "p1-w01-wed-p1",
-          "en": "We are a team.",
-          "zh": "我们是一个小队。",
-          "cue": "三人站一起",
-          "image": "images/team.webp",
-          "audio": "audio/p1-w01-wed-1-we-are-a-team.mp3"
+          "id": "p1-w01-wed-fp1",
+          "en": "Please come in.",
+          "zh": "请进。",
+          "cue": "请队友进频道",
+          "image": "images/home.webp"
         },
         {
-          "id": "p1-w01-wed-p2",
+          "id": "p1-w01-wed-fp2",
+          "en": "My name is Simba.",
+          "zh": "我叫 Simba。",
+          "cue": "指向自己",
+          "image": "images/name.webp",
+          "audio": "audio/p1-w01-tue-0-my-name-is-simba.mp3"
+        },
+        {
+          "id": "p1-w01-wed-fp3",
           "en": "Nice to meet you.",
           "zh": "很高兴认识你。",
           "cue": "微笑点头",
@@ -273,18 +280,49 @@
           "audio": "audio/p1-w01-wed-2-nice-to-meet-you.mp3"
         },
         {
-          "id": "p1-w01-wed-p3",
+          "id": "p1-w01-wed-fp4",
           "en": "How are you?",
           "zh": "你怎么样？",
           "cue": "微笑询问",
           "image": "images/meet.webp"
         },
         {
-          "id": "p1-w01-wed-p4",
+          "id": "p1-w01-wed-fp5",
           "en": "I'm fine, thank you.",
           "zh": "我很好，谢谢。",
           "cue": "点头微笑",
           "image": "images/thank.webp"
+        },
+        {
+          "id": "p1-w01-wed-fp6",
+          "en": "This is my friend.",
+          "zh": "这是我的朋友。",
+          "cue": "介绍身边的人",
+          "image": "images/friends.webp"
+        },
+        {
+          "id": "p1-w01-wed-fp7",
+          "en": "I'm ready.",
+          "zh": "我准备好了。",
+          "cue": "举手",
+          "image": "images/ready.webp",
+          "audio": "audio/p1-w01-wed-0-i-m-ready.mp3"
+        },
+        {
+          "id": "p1-w01-wed-fp8",
+          "en": "We are a team.",
+          "zh": "我们是一个小队。",
+          "cue": "三人站一起",
+          "image": "images/team.webp",
+          "audio": "audio/p1-w01-wed-1-we-are-a-team.mp3"
+        },
+        {
+          "id": "p1-w01-wed-fp9",
+          "en": "Let's go together.",
+          "zh": "我们一起走吧。",
+          "cue": "招手前进",
+          "image": "images/go.webp",
+          "audio": "audio/p1-w01-thu-2-let-s-go-together.mp3"
         }
       ],
       "task": {
