@@ -1,0 +1,1724 @@
+{
+  "title": "数学·除法专项",
+  "subtitle": "三年级 · 除数是一位数的除法",
+  "audience": "给辛巴的十天小课程",
+  "version": 1,
+  "progressKey": "simba-division-progress-v1",
+  "mnemonics": {
+    "leading": "够除看一位，不够看两位；商写在哪位，对齐最右边。",
+    "middleZero": "这位不够除，先商0占位，再和下一位合起来除。",
+    "trailingZero": "后面还有0，0除还是0，商的位数不能少。",
+    "check": "先看商的位数，再查中间和末尾有没有漏写0；验算：商×除数+余数=被除数。"
+  },
+  "lessons": [
+    {
+      "id": "day-01",
+      "day": 1,
+      "title": "热身：表内除法和简单竖式",
+      "focus": "warmup",
+      "focusLabel": "表内除法 · 首位够除",
+      "mnemonicKey": "leading",
+      "mnemonic": "够除看一位，不够看两位；商写在哪位，对齐最右边。",
+      "explainTitle": "先复习表内除法，再试简单竖式",
+      "explainSteps": [
+        "除法是把一个数平均分成几份，或者看看里面有几个几。",
+        "表内除法可以想乘法口诀：三六十八，所以 18÷6=3。",
+        "做竖式时，从最高位看起。如果首位够除，商就写在这一位的上面。",
+        "用「商×除数」写在下面，对齐相减，再把下一位拉下来继续除。",
+        "如果最后还有剩，而且比除数小，那就是余数。验算：商×除数+余数=被除数。"
+      ],
+      "items": [
+        {
+          "type": "oral",
+          "dividend": 24,
+          "divisor": 6,
+          "quotient": 4,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "table",
+          "id": "d01-01"
+        },
+        {
+          "type": "oral",
+          "dividend": 35,
+          "divisor": 7,
+          "quotient": 5,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "table",
+          "id": "d01-02"
+        },
+        {
+          "type": "oral",
+          "dividend": 48,
+          "divisor": 8,
+          "quotient": 6,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "table",
+          "id": "d01-03"
+        },
+        {
+          "type": "oral",
+          "dividend": 63,
+          "divisor": 9,
+          "quotient": 7,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "table",
+          "id": "d01-04"
+        },
+        {
+          "type": "oral",
+          "dividend": 56,
+          "divisor": 7,
+          "quotient": 8,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "table",
+          "id": "d01-05"
+        },
+        {
+          "type": "oral",
+          "dividend": 45,
+          "divisor": 5,
+          "quotient": 9,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "table",
+          "id": "d01-06"
+        },
+        {
+          "type": "oral",
+          "dividend": 36,
+          "divisor": 4,
+          "quotient": 9,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "table",
+          "id": "d01-07"
+        },
+        {
+          "type": "oral",
+          "dividend": 72,
+          "divisor": 8,
+          "quotient": 9,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "table",
+          "id": "d01-08"
+        },
+        {
+          "type": "oral",
+          "dividend": 17,
+          "divisor": 5,
+          "quotient": 3,
+          "remainder": 2,
+          "askRemainder": true,
+          "kind": "table",
+          "id": "d01-09"
+        },
+        {
+          "type": "oral",
+          "dividend": 29,
+          "divisor": 6,
+          "quotient": 4,
+          "remainder": 5,
+          "askRemainder": true,
+          "kind": "table",
+          "id": "d01-10"
+        },
+        {
+          "type": "vertical",
+          "dividend": 246,
+          "divisor": 2,
+          "quotient": 123,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-enough",
+          "id": "d01-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 369,
+          "divisor": 3,
+          "quotient": 123,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-enough",
+          "id": "d01-12"
+        },
+        {
+          "type": "vertical",
+          "dividend": 848,
+          "divisor": 4,
+          "quotient": 212,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-enough",
+          "id": "d01-13"
+        },
+        {
+          "type": "vertical",
+          "dividend": 639,
+          "divisor": 3,
+          "quotient": 213,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-enough",
+          "id": "d01-14"
+        },
+        {
+          "type": "vertical",
+          "dividend": 487,
+          "divisor": 4,
+          "quotient": 121,
+          "remainder": 3,
+          "askRemainder": true,
+          "kind": "leading-enough",
+          "id": "d01-15"
+        }
+      ],
+      "example": {
+        "dividend": 246,
+        "divisor": 2
+      }
+    },
+    {
+      "id": "day-02",
+      "day": 2,
+      "title": "首位不够除：三位数（没有余数）",
+      "focus": "leading-short",
+      "focusLabel": "首位不够除 · 三位数整除",
+      "mnemonicKey": "leading",
+      "mnemonic": "够除看一位，不够看两位；商写在哪位，对齐最右边。",
+      "explainTitle": "今天怎么算",
+      "explainSteps": [
+        "先看被除数的最高位。如果它比除数小，就不够除。",
+        "这时要看前两位，用前两位去除。",
+        "第一位商要写在这前两位的最右边上面，不要写到左边去。",
+        "乘一乘、减一减，再把下一位拉下来，继续除到结束。",
+        "今天的题都能除尽，余数是 0。做完用乘法验算一遍。"
+      ],
+      "items": [
+        {
+          "type": "oral",
+          "dividend": 108,
+          "divisor": 6,
+          "quotient": 18,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-01"
+        },
+        {
+          "type": "oral",
+          "dividend": 124,
+          "divisor": 4,
+          "quotient": 31,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-02"
+        },
+        {
+          "type": "oral",
+          "dividend": 132,
+          "divisor": 6,
+          "quotient": 22,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-03"
+        },
+        {
+          "type": "oral",
+          "dividend": 144,
+          "divisor": 8,
+          "quotient": 18,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-04"
+        },
+        {
+          "type": "oral",
+          "dividend": 156,
+          "divisor": 6,
+          "quotient": 26,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-05"
+        },
+        {
+          "type": "oral",
+          "dividend": 168,
+          "divisor": 8,
+          "quotient": 21,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-06"
+        },
+        {
+          "type": "vertical",
+          "dividend": 184,
+          "divisor": 8,
+          "quotient": 23,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-07"
+        },
+        {
+          "type": "vertical",
+          "dividend": 196,
+          "divisor": 7,
+          "quotient": 28,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-08"
+        },
+        {
+          "type": "vertical",
+          "dividend": 217,
+          "divisor": 7,
+          "quotient": 31,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-09"
+        },
+        {
+          "type": "vertical",
+          "dividend": 245,
+          "divisor": 7,
+          "quotient": 35,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-10"
+        },
+        {
+          "type": "vertical",
+          "dividend": 256,
+          "divisor": 8,
+          "quotient": 32,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 273,
+          "divisor": 7,
+          "quotient": 39,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-12"
+        },
+        {
+          "type": "vertical",
+          "dividend": 284,
+          "divisor": 4,
+          "quotient": 71,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-13"
+        },
+        {
+          "type": "vertical",
+          "dividend": 325,
+          "divisor": 5,
+          "quotient": 65,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-14"
+        },
+        {
+          "type": "vertical",
+          "dividend": 368,
+          "divisor": 8,
+          "quotient": 46,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d02-15"
+        }
+      ],
+      "example": {
+        "dividend": 132,
+        "divisor": 6
+      }
+    },
+    {
+      "id": "day-03",
+      "day": 3,
+      "title": "首位不够除：三位数（有余数）",
+      "focus": "leading-short-rem",
+      "focusLabel": "首位不够除 · 三位数有余数",
+      "mnemonicKey": "leading",
+      "mnemonic": "够除看一位，不够看两位；商写在哪位，对齐最右边。",
+      "explainTitle": "今天怎么算",
+      "explainSteps": [
+        "方法和昨天一样：首位不够除，就看前两位；商写在前两位的最右边上面。",
+        "一直除到个位。如果最后剩下的数比除数小，它就是余数。",
+        "余数一定要比除数小，否则还可以再商 1。",
+        "写答案时，商和余数都要写清楚。",
+        "验算：商×除数+余数=被除数。"
+      ],
+      "items": [
+        {
+          "type": "oral",
+          "dividend": 132,
+          "divisor": 5,
+          "quotient": 26,
+          "remainder": 2,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-01"
+        },
+        {
+          "type": "oral",
+          "dividend": 145,
+          "divisor": 6,
+          "quotient": 24,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-02"
+        },
+        {
+          "type": "oral",
+          "dividend": 158,
+          "divisor": 7,
+          "quotient": 22,
+          "remainder": 4,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-03"
+        },
+        {
+          "type": "oral",
+          "dividend": 173,
+          "divisor": 6,
+          "quotient": 28,
+          "remainder": 5,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-04"
+        },
+        {
+          "type": "oral",
+          "dividend": 185,
+          "divisor": 7,
+          "quotient": 26,
+          "remainder": 3,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-05"
+        },
+        {
+          "type": "oral",
+          "dividend": 194,
+          "divisor": 6,
+          "quotient": 32,
+          "remainder": 2,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-06"
+        },
+        {
+          "type": "vertical",
+          "dividend": 215,
+          "divisor": 8,
+          "quotient": 26,
+          "remainder": 7,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-07"
+        },
+        {
+          "type": "vertical",
+          "dividend": 237,
+          "divisor": 8,
+          "quotient": 29,
+          "remainder": 5,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-08"
+        },
+        {
+          "type": "vertical",
+          "dividend": 251,
+          "divisor": 6,
+          "quotient": 41,
+          "remainder": 5,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-09"
+        },
+        {
+          "type": "vertical",
+          "dividend": 268,
+          "divisor": 9,
+          "quotient": 29,
+          "remainder": 7,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-10"
+        },
+        {
+          "type": "vertical",
+          "dividend": 314,
+          "divisor": 6,
+          "quotient": 52,
+          "remainder": 2,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 347,
+          "divisor": 8,
+          "quotient": 43,
+          "remainder": 3,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-12"
+        },
+        {
+          "type": "vertical",
+          "dividend": 359,
+          "divisor": 6,
+          "quotient": 59,
+          "remainder": 5,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-13"
+        },
+        {
+          "type": "vertical",
+          "dividend": 127,
+          "divisor": 4,
+          "quotient": 31,
+          "remainder": 3,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-14"
+        },
+        {
+          "type": "vertical",
+          "dividend": 238,
+          "divisor": 5,
+          "quotient": 47,
+          "remainder": 3,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d03-15"
+        }
+      ],
+      "example": {
+        "dividend": 132,
+        "divisor": 5
+      }
+    },
+    {
+      "id": "day-04",
+      "day": 4,
+      "title": "首位不够除：四位数",
+      "focus": "leading-short-4",
+      "focusLabel": "首位不够除 · 四位数",
+      "mnemonicKey": "leading",
+      "mnemonic": "够除看一位，不够看两位；商写在哪位，对齐最右边。",
+      "explainTitle": "今天怎么算",
+      "explainSteps": [
+        "四位数也一样：先看最高位，不够除就看前两位。",
+        "第一位商写在前两位的最右边上面，所以今天的商一般是三位数。",
+        "一位一位往下除，不要跳位，也不要少写一位。",
+        "有的题能除尽，有的题有余数。余数要比除数小。",
+        "算完用「商×除数+余数」验算。"
+      ],
+      "items": [
+        {
+          "type": "oral",
+          "dividend": 1344,
+          "divisor": 6,
+          "quotient": 224,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-01"
+        },
+        {
+          "type": "oral",
+          "dividend": 1568,
+          "divisor": 8,
+          "quotient": 196,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-02"
+        },
+        {
+          "type": "oral",
+          "dividend": 1458,
+          "divisor": 6,
+          "quotient": 243,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-03"
+        },
+        {
+          "type": "oral",
+          "dividend": 1848,
+          "divisor": 8,
+          "quotient": 231,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-04"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2177,
+          "divisor": 7,
+          "quotient": 311,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-05"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2568,
+          "divisor": 8,
+          "quotient": 321,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-06"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1638,
+          "divisor": 6,
+          "quotient": 273,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-07"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2856,
+          "divisor": 8,
+          "quotient": 357,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-08"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1248,
+          "divisor": 4,
+          "quotient": 312,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-09"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1575,
+          "divisor": 7,
+          "quotient": 225,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d04-10"
+        },
+        {
+          "type": "oral",
+          "dividend": 1324,
+          "divisor": 5,
+          "quotient": 264,
+          "remainder": 4,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d04-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1459,
+          "divisor": 6,
+          "quotient": 243,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d04-12"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2179,
+          "divisor": 7,
+          "quotient": 311,
+          "remainder": 2,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d04-13"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1849,
+          "divisor": 7,
+          "quotient": 264,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d04-14"
+        }
+      ],
+      "example": {
+        "dividend": 1344,
+        "divisor": 6
+      }
+    },
+    {
+      "id": "day-05",
+      "day": 5,
+      "title": "商的中间带零：三位数",
+      "focus": "mid-zero",
+      "focusLabel": "商中间有0 · 三位数",
+      "mnemonicKey": "middleZero",
+      "mnemonic": "这位不够除，先商0占位，再和下一位合起来除。",
+      "explainTitle": "今天怎么算",
+      "explainSteps": [
+        "先按平常的方法除。除完一位，把下一位拉下来。",
+        "如果拉下来以后，这个数比除数小，这一位不够除。",
+        "不够除时，要先商 0 占位，不能空着，也不能把这一位丢掉。",
+        "再把下一位拉下来，合在一起继续除。",
+        "例如 812÷4：8÷4=2，拉下 1 不够除，先商 0，再拉下 2，12÷4=3，商是 203，不是 23。"
+      ],
+      "items": [
+        {
+          "type": "oral",
+          "dividend": 606,
+          "divisor": 3,
+          "quotient": 202,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-01"
+        },
+        {
+          "type": "oral",
+          "dividend": 808,
+          "divisor": 4,
+          "quotient": 202,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-02"
+        },
+        {
+          "type": "oral",
+          "dividend": 812,
+          "divisor": 4,
+          "quotient": 203,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-03"
+        },
+        {
+          "type": "oral",
+          "dividend": 816,
+          "divisor": 4,
+          "quotient": 204,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-04"
+        },
+        {
+          "type": "oral",
+          "dividend": 909,
+          "divisor": 3,
+          "quotient": 303,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-05"
+        },
+        {
+          "type": "oral",
+          "dividend": 515,
+          "divisor": 5,
+          "quotient": 103,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-06"
+        },
+        {
+          "type": "vertical",
+          "dividend": 412,
+          "divisor": 4,
+          "quotient": 103,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-07"
+        },
+        {
+          "type": "vertical",
+          "dividend": 618,
+          "divisor": 6,
+          "quotient": 103,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-08"
+        },
+        {
+          "type": "vertical",
+          "dividend": 721,
+          "divisor": 7,
+          "quotient": 103,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-09"
+        },
+        {
+          "type": "vertical",
+          "dividend": 824,
+          "divisor": 8,
+          "quotient": 103,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-10"
+        },
+        {
+          "type": "vertical",
+          "dividend": 927,
+          "divisor": 9,
+          "quotient": 103,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 424,
+          "divisor": 4,
+          "quotient": 106,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-12"
+        },
+        {
+          "type": "vertical",
+          "dividend": 707,
+          "divisor": 7,
+          "quotient": 101,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d05-13"
+        },
+        {
+          "type": "vertical",
+          "dividend": 818,
+          "divisor": 4,
+          "quotient": 204,
+          "remainder": 2,
+          "askRemainder": true,
+          "kind": "mid-zero",
+          "id": "d05-14"
+        },
+        {
+          "type": "vertical",
+          "dividend": 613,
+          "divisor": 6,
+          "quotient": 102,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "mid-zero",
+          "id": "d05-15"
+        }
+      ],
+      "example": {
+        "dividend": 812,
+        "divisor": 4
+      }
+    },
+    {
+      "id": "day-06",
+      "day": 6,
+      "title": "商的中间带零：四位数",
+      "focus": "mid-zero-4",
+      "focusLabel": "商中间有0 · 四位数",
+      "mnemonicKey": "middleZero",
+      "mnemonic": "这位不够除，先商0占位，再和下一位合起来除。",
+      "explainTitle": "今天怎么算",
+      "explainSteps": [
+        "四位数同样可能在中间商 0。",
+        "有的题首位不够除，先看前两位；后面某一位又不够除，就要商 0 占位。",
+        "例如 2408÷4：前两位 24÷4=6，拉下 0 不够除，先商 0，再拉下 8，8÷4=2，商是 602，不是 62。",
+        "中间的 0 是占位的，丢掉就会少一位。",
+        "算完数一数商有几位，再用乘法验算。"
+      ],
+      "items": [
+        {
+          "type": "oral",
+          "dividend": 2408,
+          "divisor": 4,
+          "quotient": 602,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-01"
+        },
+        {
+          "type": "oral",
+          "dividend": 3606,
+          "divisor": 6,
+          "quotient": 601,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-02"
+        },
+        {
+          "type": "oral",
+          "dividend": 4808,
+          "divisor": 8,
+          "quotient": 601,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-03"
+        },
+        {
+          "type": "oral",
+          "dividend": 2412,
+          "divisor": 4,
+          "quotient": 603,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-04"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1608,
+          "divisor": 4,
+          "quotient": 402,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-05"
+        },
+        {
+          "type": "vertical",
+          "dividend": 3216,
+          "divisor": 8,
+          "quotient": 402,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-06"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1604,
+          "divisor": 4,
+          "quotient": 401,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-07"
+        },
+        {
+          "type": "vertical",
+          "dividend": 3612,
+          "divisor": 6,
+          "quotient": 602,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-08"
+        },
+        {
+          "type": "vertical",
+          "dividend": 4816,
+          "divisor": 8,
+          "quotient": 602,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-09"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1212,
+          "divisor": 3,
+          "quotient": 404,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-10"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2424,
+          "divisor": 4,
+          "quotient": 606,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 3636,
+          "divisor": 6,
+          "quotient": 606,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d06-12"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2409,
+          "divisor": 4,
+          "quotient": 602,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "mid-zero",
+          "id": "d06-13"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1610,
+          "divisor": 4,
+          "quotient": 402,
+          "remainder": 2,
+          "askRemainder": true,
+          "kind": "mid-zero",
+          "id": "d06-14"
+        }
+      ],
+      "example": {
+        "dividend": 2408,
+        "divisor": 4
+      }
+    },
+    {
+      "id": "day-07",
+      "day": 7,
+      "title": "商的末尾带零：三位数",
+      "focus": "end-zero",
+      "focusLabel": "商末尾有0 · 三位数",
+      "mnemonicKey": "trailingZero",
+      "mnemonic": "后面还有0，0除还是0，商的位数不能少。",
+      "explainTitle": "今天怎么算",
+      "explainSteps": [
+        "有的被除数末尾是 0，除完前面以后，把 0 拉下来。",
+        "0 除以任何不是 0 的数都还是 0，所以这一位要商 0。",
+        "有时最后拉下来的数不是 0，但比除数小，这一位也要商 0，剩下的是余数。",
+        "例如 560÷7：56÷7=8，拉下 0，商 0，商是 80，不是 8。",
+        "商的位数不能少，末尾的 0 不能丢掉。"
+      ],
+      "items": [
+        {
+          "type": "oral",
+          "dividend": 560,
+          "divisor": 7,
+          "quotient": 80,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-01"
+        },
+        {
+          "type": "oral",
+          "dividend": 320,
+          "divisor": 4,
+          "quotient": 80,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-02"
+        },
+        {
+          "type": "oral",
+          "dividend": 240,
+          "divisor": 3,
+          "quotient": 80,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-03"
+        },
+        {
+          "type": "oral",
+          "dividend": 630,
+          "divisor": 7,
+          "quotient": 90,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-04"
+        },
+        {
+          "type": "oral",
+          "dividend": 420,
+          "divisor": 6,
+          "quotient": 70,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-05"
+        },
+        {
+          "type": "oral",
+          "dividend": 360,
+          "divisor": 4,
+          "quotient": 90,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-06"
+        },
+        {
+          "type": "vertical",
+          "dividend": 810,
+          "divisor": 9,
+          "quotient": 90,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-07"
+        },
+        {
+          "type": "vertical",
+          "dividend": 480,
+          "divisor": 6,
+          "quotient": 80,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-08"
+        },
+        {
+          "type": "vertical",
+          "dividend": 350,
+          "divisor": 5,
+          "quotient": 70,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-09"
+        },
+        {
+          "type": "vertical",
+          "dividend": 640,
+          "divisor": 8,
+          "quotient": 80,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-10"
+        },
+        {
+          "type": "vertical",
+          "dividend": 270,
+          "divisor": 3,
+          "quotient": 90,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 560,
+          "divisor": 8,
+          "quotient": 70,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d07-12"
+        },
+        {
+          "type": "vertical",
+          "dividend": 561,
+          "divisor": 7,
+          "quotient": 80,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "end-zero",
+          "id": "d07-13"
+        },
+        {
+          "type": "vertical",
+          "dividend": 481,
+          "divisor": 6,
+          "quotient": 80,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "end-zero",
+          "id": "d07-14"
+        }
+      ],
+      "example": {
+        "dividend": 560,
+        "divisor": 7
+      }
+    },
+    {
+      "id": "day-08",
+      "day": 8,
+      "title": "商的末尾带零：四位数",
+      "focus": "end-zero-4",
+      "focusLabel": "商末尾有0 · 四位数",
+      "mnemonicKey": "trailingZero",
+      "mnemonic": "后面还有0，0除还是0，商的位数不能少。",
+      "explainTitle": "今天怎么算",
+      "explainSteps": [
+        "四位数也可能商的末尾有 0，有时还有两个 0，比如 1500÷5=300。",
+        "每拉下一位 0，就要在商的这一位写 0，不能一次少写。",
+        "先确定商有几位，再一位一位除。",
+        "末尾有余数时，如果这一位不够除，仍然要先商 0，再写下余数。",
+        "验算时看一看：商×除数+余数是不是等于被除数。"
+      ],
+      "items": [
+        {
+          "type": "oral",
+          "dividend": 1500,
+          "divisor": 5,
+          "quotient": 300,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-01"
+        },
+        {
+          "type": "oral",
+          "dividend": 2400,
+          "divisor": 8,
+          "quotient": 300,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-02"
+        },
+        {
+          "type": "oral",
+          "dividend": 1600,
+          "divisor": 4,
+          "quotient": 400,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-03"
+        },
+        {
+          "type": "oral",
+          "dividend": 2100,
+          "divisor": 7,
+          "quotient": 300,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-04"
+        },
+        {
+          "type": "oral",
+          "dividend": 1800,
+          "divisor": 6,
+          "quotient": 300,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-05"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2700,
+          "divisor": 9,
+          "quotient": 300,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-06"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1200,
+          "divisor": 4,
+          "quotient": 300,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-07"
+        },
+        {
+          "type": "vertical",
+          "dividend": 3600,
+          "divisor": 6,
+          "quotient": 600,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-08"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1360,
+          "divisor": 8,
+          "quotient": 170,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-09"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2170,
+          "divisor": 7,
+          "quotient": 310,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-10"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1540,
+          "divisor": 7,
+          "quotient": 220,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d08-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1502,
+          "divisor": 5,
+          "quotient": 300,
+          "remainder": 2,
+          "askRemainder": true,
+          "kind": "end-zero",
+          "id": "d08-12"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2171,
+          "divisor": 7,
+          "quotient": 310,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "end-zero",
+          "id": "d08-13"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1361,
+          "divisor": 8,
+          "quotient": 170,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "end-zero",
+          "id": "d08-14"
+        }
+      ],
+      "example": {
+        "dividend": 1500,
+        "divisor": 5
+      }
+    },
+    {
+      "id": "day-09",
+      "day": 9,
+      "title": "综合练习：三种难点混合",
+      "focus": "mixed",
+      "focusLabel": "混合练习 · 三种难点",
+      "mnemonicKey": "check",
+      "mnemonic": "先看商的位数，再查中间和末尾有没有漏写0；验算：商×除数+余数=被除数。",
+      "explainTitle": "今天怎么算",
+      "explainSteps": [
+        "今天三种情况都会出现，先想一想这题属于哪一种。",
+        "首位不够除：够除看一位，不够看两位；商要对齐最右边。",
+        "中间不够除：先商 0 占位，再和下一位合起来除。",
+        "末尾还有 0，或最后一位不够除：末尾也要商 0，位数不能少。",
+        "每题算完都验算：商×除数+余数=被除数。"
+      ],
+      "items": [
+        {
+          "type": "oral",
+          "dividend": 54,
+          "divisor": 9,
+          "quotient": 6,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "table",
+          "id": "d09-01"
+        },
+        {
+          "type": "oral",
+          "dividend": 184,
+          "divisor": 8,
+          "quotient": 23,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d09-02"
+        },
+        {
+          "type": "oral",
+          "dividend": 173,
+          "divisor": 6,
+          "quotient": 28,
+          "remainder": 5,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d09-03"
+        },
+        {
+          "type": "oral",
+          "dividend": 824,
+          "divisor": 8,
+          "quotient": 103,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d09-04"
+        },
+        {
+          "type": "oral",
+          "dividend": 707,
+          "divisor": 7,
+          "quotient": 101,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d09-05"
+        },
+        {
+          "type": "oral",
+          "dividend": 630,
+          "divisor": 7,
+          "quotient": 90,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d09-06"
+        },
+        {
+          "type": "oral",
+          "dividend": 1800,
+          "divisor": 6,
+          "quotient": 300,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d09-07"
+        },
+        {
+          "type": "vertical",
+          "dividend": 256,
+          "divisor": 8,
+          "quotient": 32,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d09-08"
+        },
+        {
+          "type": "vertical",
+          "dividend": 251,
+          "divisor": 6,
+          "quotient": 41,
+          "remainder": 5,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d09-09"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1608,
+          "divisor": 4,
+          "quotient": 402,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d09-10"
+        },
+        {
+          "type": "vertical",
+          "dividend": 424,
+          "divisor": 4,
+          "quotient": 106,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d09-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 480,
+          "divisor": 6,
+          "quotient": 80,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d09-12"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1540,
+          "divisor": 7,
+          "quotient": 220,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d09-13"
+        },
+        {
+          "type": "vertical",
+          "dividend": 1459,
+          "divisor": 6,
+          "quotient": 243,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d09-14"
+        },
+        {
+          "type": "oral",
+          "dividend": 1212,
+          "divisor": 3,
+          "quotient": 404,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d09-15"
+        }
+      ],
+      "example": {
+        "dividend": 812,
+        "divisor": 4
+      }
+    },
+    {
+      "id": "day-10",
+      "day": 10,
+      "title": "挑战日：综合自查（找出漏写的0）",
+      "focus": "challenge",
+      "focusLabel": "综合挑战 · 自查漏写的0",
+      "mnemonicKey": "check",
+      "mnemonic": "先看商的位数，再查中间和末尾有没有漏写0；验算：商×除数+余数=被除数。",
+      "explainTitle": "综合自查：别让 0 溜走",
+      "explainSteps": [
+        "先估计商有几位：被除数有几位、首位够不够除，决定商是几位数。",
+        "再检查中间和末尾：哪一位不够除，就必须写 0，不能丢掉。",
+        "有人会把 812÷4 写成 23，漏掉了中间的 0。正确商是 203。",
+        "看别人的答案时，先问「对不对」，不对再写出正确的商和余数。",
+        "最后用「商×除数+余数=被除数」做自查。"
+      ],
+      "items": [
+        {
+          "type": "spot",
+          "dividend": 812,
+          "divisor": 4,
+          "quotient": 203,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "spot-mid",
+          "wrongQuotient": 23,
+          "wrongRemainder": 0,
+          "wrongNote": "有人把商写成了 23，漏掉了中间的 0。",
+          "id": "d10-01"
+        },
+        {
+          "type": "spot",
+          "dividend": 2408,
+          "divisor": 4,
+          "quotient": 602,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "spot-mid",
+          "wrongQuotient": 62,
+          "wrongRemainder": 0,
+          "wrongNote": "有人把商写成了 62，漏掉了中间的 0。",
+          "id": "d10-02"
+        },
+        {
+          "type": "spot",
+          "dividend": 560,
+          "divisor": 7,
+          "quotient": 80,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "spot-end",
+          "wrongQuotient": 8,
+          "wrongRemainder": 0,
+          "wrongNote": "有人把商写成了 8，漏掉了末尾的 0。",
+          "id": "d10-03"
+        },
+        {
+          "type": "spot",
+          "dividend": 1500,
+          "divisor": 5,
+          "quotient": 300,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "spot-end",
+          "wrongQuotient": 30,
+          "wrongRemainder": 0,
+          "wrongNote": "有人把商写成了 30，少写了一个 0。正确商是 300。",
+          "id": "d10-04"
+        },
+        {
+          "type": "spot",
+          "dividend": 606,
+          "divisor": 3,
+          "quotient": 202,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "spot-mid",
+          "wrongQuotient": 22,
+          "wrongRemainder": 0,
+          "wrongNote": "有人把商写成了 22，漏掉了中间的 0。",
+          "id": "d10-05"
+        },
+        {
+          "type": "spot",
+          "dividend": 368,
+          "divisor": 8,
+          "quotient": 46,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "spot-ok",
+          "wrongQuotient": 46,
+          "wrongRemainder": 0,
+          "wrongNote": "这个商是对的：368÷8=46。",
+          "isCorrectShown": true,
+          "id": "d10-06"
+        },
+        {
+          "type": "vertical",
+          "dividend": 3612,
+          "divisor": 6,
+          "quotient": 602,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d10-07"
+        },
+        {
+          "type": "vertical",
+          "dividend": 561,
+          "divisor": 7,
+          "quotient": 80,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "end-zero",
+          "id": "d10-08"
+        },
+        {
+          "type": "oral",
+          "dividend": 927,
+          "divisor": 9,
+          "quotient": 103,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d10-09"
+        },
+        {
+          "type": "vertical",
+          "dividend": 2856,
+          "divisor": 8,
+          "quotient": 357,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "leading-short",
+          "id": "d10-10"
+        },
+        {
+          "type": "oral",
+          "dividend": 2400,
+          "divisor": 8,
+          "quotient": 300,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "end-zero",
+          "id": "d10-11"
+        },
+        {
+          "type": "vertical",
+          "dividend": 613,
+          "divisor": 6,
+          "quotient": 102,
+          "remainder": 1,
+          "askRemainder": true,
+          "kind": "mid-zero",
+          "id": "d10-12"
+        },
+        {
+          "type": "oral",
+          "dividend": 238,
+          "divisor": 5,
+          "quotient": 47,
+          "remainder": 3,
+          "askRemainder": true,
+          "kind": "leading-short",
+          "id": "d10-13"
+        },
+        {
+          "type": "oral",
+          "dividend": 1604,
+          "divisor": 4,
+          "quotient": 401,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d10-14"
+        },
+        {
+          "type": "vertical",
+          "dividend": 4035,
+          "divisor": 5,
+          "quotient": 807,
+          "remainder": 0,
+          "askRemainder": false,
+          "kind": "mid-zero",
+          "id": "d10-15"
+        }
+      ],
+      "example": {
+        "dividend": 812,
+        "divisor": 4
+      }
+    }
+  ]
+}
