@@ -1,4 +1,4 @@
-const VERSION = "simba-squad-v10";
+const VERSION = "simba-squad-v11";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -168,7 +168,11 @@ const PRECACHE = [
   "./images/water.webp",
   "./images/window.webp",
   "./images/yard.webp",
-  "./images/year.webp"
+  "./images/year.webp",
+  "./math-division.html",
+  "./css/math-division.css",
+  "./js/math-division.js",
+  "./data/division-lessons.json"
 ];
 
 self.addEventListener("install", function (event) {
@@ -199,7 +203,16 @@ self.addEventListener("fetch", function (event) {
         caches.open(VERSION).then(function (cache) { cache.put(req, copy); });
         return res;
       }).catch(function () {
-        if (req.mode === "navigate") return caches.match("./index.html");
+        if (req.mode === "navigate") {
+          const url = new URL(req.url);
+          const path = url.pathname || "";
+          if (/math-division\.html\/?$/.test(path) || /\/math-division\/?$/.test(path)) {
+            return caches.match("./math-division.html");
+          }
+          return caches.match(req).then(function (page) {
+            return page || caches.match("./index.html");
+          });
+        }
         return new Response("", { status: 503, statusText: "Offline" });
       });
     })

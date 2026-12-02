@@ -1112,6 +1112,7 @@
       html += '<p class="meta">已解锁 ' + tipsN + " 条</p>";
       html += '<button class="secondary" data-act="tips">打开贴士菜单</button></div>';
       html += '<button class="ghost" data-act="notice">关于这门课</button>';
+      html += '<p class="meta" style="text-align:center;margin-top:18px"><a href="math-division.html" style="display:inline-block;min-height:44px;padding:12px 16px;color:#164f36;font-weight:700;text-decoration:none">数学·除法专项</a></p>';
     } else if (state.view === "notice") {
       html += '<div class="top"><button class="icon-btn" data-act="home">返回</button><div class="brand">说明</div></div>';
       html += '<div class="card"><h2>给家长</h2>';

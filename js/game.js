@@ -2211,6 +2211,7 @@
     html += "</div>";
 
     html += '<button class="ghost" data-act="game-today">打开上一课：今日动画课</button>';
+    html += '<p class="meta" style="text-align:center;margin-top:16px"><a href="math-division.html" style="display:inline-block;min-height:44px;padding:12px 16px;color:#164f36;font-weight:700;text-decoration:none">数学·除法专项</a></p>';
     html += "</div>";
     return html;
   }
