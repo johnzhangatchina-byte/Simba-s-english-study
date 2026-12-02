@@ -1,4 +1,4 @@
-const VERSION = "simba-squad-v8";
+const VERSION = "simba-squad-v9";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -31,6 +31,15 @@ const PRECACHE = [
   "./images/game/nilo-wave.webp",
   "./images/game/nilo-thumbs.webp",
   "./images/game/nilo-portrait.webp",
+  "./images/game/nilo-radio.webp",
+  "./images/game/nilo-walk-1.webp",
+  "./images/game/nilo-walk-2.webp",
+  "./images/game/nilo-walk-3.webp",
+  "./images/game/nilo-walk-4.webp",
+  "./images/game/reed-walk-1.webp",
+  "./images/game/reed-walk-2.webp",
+  "./images/game/reed-walk-3.webp",
+  "./images/game/reed-walk-4.webp",
   "./images/game/reed-idle.webp",
   "./images/game/reed-talk.webp",
   "./images/game/reed-wave.webp",

@@ -9,7 +9,7 @@
 
   const POSES = {
     simba: ["idle", "talk", "wave", "point", "pointout", "ready", "thumbs"],
-    nilo: ["idle", "talk", "wave", "thumbs"],
+    nilo: ["idle", "talk", "wave", "thumbs", "radio"],
     reed: ["idle", "talk", "wave", "thumbs"]
   };
 
@@ -261,6 +261,12 @@
     ]
   };
 
+  const WED_SPECIAL = {
+    titleZh: "认识小队（练）",
+    introZh: "今天先选一个人去见，走到他身边再说。一共五句英语：I'm ready. Nice to meet you. How are you? I'm fine, thank you. We are a team.",
+    sampleTag: "新互动试玩"
+  };
+
   const TYPE_ZH = { weekday: "日常任务", map: "地图日", review: "复习日" };
   const DAY_ZH = { mon: "周一", tue: "周二", wed: "周三", thu: "周四", fri: "周五", sat: "周六", sun: "周日" };
 
@@ -276,6 +282,9 @@
     playToken: 0,
     walkTimer: 0,
     walkFrame: 1,
+    idleTimer: 0,
+    wedFirst: "",
+    wedAsked: "",
     lastRecKind: "",
     celebrating: false,
     doneFlags: [],
@@ -490,6 +499,116 @@
     };
   }
 
+  function isWedSample(lesson) {
+    const les = lesson || game.lesson;
+    return !!(les && les.id === "p1-w01-wed");
+  }
+
+  function phraseByEn(phrases, en) {
+    const want = String(en || "").toLowerCase().replace(/[.!?]/g, "").trim();
+    return phrases.find(function (ph) {
+      return String(ph.en || "").toLowerCase().replace(/[.!?]/g, "").trim() === want;
+    }) || null;
+  }
+
+  function buildWedMissions(lesson, first) {
+    const phrases = (lesson.phrases || []).map(function (ph, i) {
+      return clonePhrase(ph, lesson.id + "-p" + i);
+    });
+    const ready = phraseByEn(phrases, "I'm ready") || phrases[0];
+    const team = phraseByEn(phrases, "We are a team") || phrases[1];
+    const meet = phraseByEn(phrases, "Nice to meet you") || phrases[2];
+    const how = phraseByEn(phrases, "How are you") || phrases[3];
+    const fine = phraseByEn(phrases, "I'm fine, thank you") || phrases[4];
+
+    const readyM = makePhraseMission(lesson, ready, 0, {
+      target: "radio",
+      titleZh: "任务 · 准备好",
+      goalZh: "走到妮萝身边，说：I'm ready.",
+      hintZh: "点妮萝，或点电台。两人会迎上去见面。",
+      dialogue: [
+        { who: "nilo", text: "辛巴，过来这边。准备好了吗？" },
+        { who: "nilo", text: "好，举手告诉我：I'm ready." }
+      ]
+    });
+    readyM.npc = "nilo";
+    readyM.meet = true;
+    readyM.interact = "raise-hand";
+    readyM.pose = "ready";
+    readyM.actionLabel = "举手";
+    readyM.interactHintZh = "点「举手」，或者点辛巴，做出准备好的动作。";
+
+    const meetM = makePhraseMission(lesson, meet, 1, {
+      target: "crates",
+      titleZh: "任务 · 认识里德",
+      goalZh: "走到里德身边，说：Nice to meet you.",
+      hintZh: "点里德，或点箱子。两人会迎上去见面。",
+      dialogue: [
+        { who: "reed", text: "你好，我是里德，小队的探路员。" },
+        { who: "reed", text: "来，跟我说：Nice to meet you." }
+      ]
+    });
+    meetM.npc = "reed";
+    meetM.meet = true;
+    meetM.interact = "tap-npc";
+    meetM.pose = "wave";
+    meetM.actionLabel = "跟里德打招呼";
+    meetM.interactHintZh = "点一下里德，再跟他打招呼。";
+
+    const askM = makePhraseMission(lesson, how, 2, {
+      target: "radio",
+      titleZh: "任务 · 问候队友",
+      goalZh: "选一个队友，问：How are you?",
+      hintZh: "先选妮萝或里德，再走过去问他。",
+      dialogue: [
+        { who: "nilo", text: "想问候谁？选一个人，走过去问：How are you?" }
+      ]
+    });
+    askM.interact = "choose-ask";
+    askM.chooseAsk = true;
+    askM.npc = "nilo";
+    askM.meet = true;
+    askM.actionLabel = "问候队友";
+    askM.interactHintZh = "选妮萝或里德，走过去问候。";
+
+    const fineM = makePhraseMission(lesson, fine, 3, {
+      target: "start",
+      titleZh: "任务 · 回答问候",
+      goalZh: "队友也在问你，回答：I'm fine, thank you.",
+      hintZh: "走到刚才的队友身边，点头回答。",
+      dialogue: [
+        { who: "nilo", text: "我也问问你：How are you?" },
+        { who: "nilo", text: "你可以这样回答：I'm fine, thank you." }
+      ]
+    });
+    fineM.npc = "nilo";
+    fineM.meet = true;
+    fineM.interact = "tap-self";
+    fineM.pose = "thumbs";
+    fineM.actionLabel = "点头回答";
+    fineM.interactHintZh = "点一下辛巴，或者点「点头回答」。";
+
+    const teamM = makePhraseMission(lesson, team, 4, {
+      target: "table",
+      titleZh: "任务 · 我们是一个小队",
+      goalZh: "三个人站到一起，说：We are a team.",
+      hintZh: "点营地桌，大家走过来集合。",
+      dialogue: [
+        { who: "nilo", text: "现在大家站到一起。" },
+        { who: "reed", text: "我们一起说：We are a team." }
+      ]
+    });
+    teamM.npc = "both";
+    teamM.gather = true;
+    teamM.interact = "gather";
+    teamM.pose = "wave";
+    teamM.actionLabel = "站在一起";
+    teamM.interactHintZh = "点「站在一起」，三人走到营地桌旁边。";
+
+    const firstTwo = (first === "reed") ? [meetM, readyM] : [readyM, meetM];
+    return firstTwo.concat([askM, fineM, teamM]);
+  }
+
   function buildMissions(lesson) {
     if (!lesson) return [];
     const phrases = (lesson.phrases || []).map(function (p, i) {
@@ -504,6 +623,9 @@
         copy.phrase = (phrases[i] && phrases[i].en) ? phrases[i] : clonePhrase(fallback, m.id);
         return copy;
       });
+    }
+    if (lesson.id === "p1-w01-wed") {
+      return buildWedMissions(lesson, game.wedFirst || "nilo");
     }
     const used = {};
     const phase = phaseInfo(lesson.phase);
@@ -564,6 +686,10 @@
       copy.titleZh = TUE_SPECIAL.titleZh;
       copy.introZh = TUE_SPECIAL.introZh;
     }
+    if (game.lesson.id === "p1-w01-wed") {
+      copy.titleZh = WED_SPECIAL.titleZh;
+      copy.introZh = WED_SPECIAL.introZh;
+    }
     return copy;
   }
 
@@ -573,8 +699,8 @@
     ["simba", "nilo", "reed"].forEach(function (id) {
       urls.push("images/game/" + id + "-portrait.webp");
       POSES[id].forEach(function (p) { urls.push("images/game/" + id + "-" + p + ".webp"); });
+      for (let i = 1; i <= 4; i++) urls.push("images/game/" + id + "-walk-" + i + ".webp");
     });
-    for (let i = 1; i <= 4; i++) urls.push("images/game/simba-walk-" + i + ".webp");
     urls.forEach(function (src) { const img = new Image(); img.src = src; });
   }
 
@@ -603,6 +729,8 @@
       let text = m.hintZh;
       if (game.phase === "interact") text = m.interactHintZh || m.hintZh;
       if (game.phase === "invite") text = "听完了就点「开始说」，录下这一句。";
+      if (game.phase === "choose-first") text = "先选妮萝或里德，两人会走过来见面。";
+      if (game.phase === "choose") text = "想问候谁？点妮萝或里德。";
       showHint(text);
     }, 7000);
   }
@@ -671,7 +799,7 @@
     const a = game.actors[id];
     const el = actorEl(id);
     if (!el || !a) return;
-    const pose = a.moving && id === "simba" ? "walk" : (a.pose || "idle");
+    const pose = a.moving ? "walk" : (a.pose || "idle");
     el.className = "game-actor " + id + " pose-" + pose +
       (a.facing === "left" ? " facing-left" : " facing-right") +
       (a.moving ? " moving" : "") +
@@ -703,6 +831,10 @@
     });
     const m = mission();
     if (m && m.target) show[resolveSpot(m.target)] = 1;
+    if (game.phase === "choose-first" || game.phase === "choose") {
+      show[resolveSpot("radio")] = 1;
+      show[resolveSpot("crates")] = 1;
+    }
     ["start", "table", "radio"].forEach(function (id) {
       const sid = resolveSpot(id);
       if (sp[sid]) show[sid] = 1;
@@ -716,7 +848,8 @@
     document.querySelectorAll(".game-spot").forEach(function (btn) {
       const id = btn.getAttribute("data-spot");
       const m = mission();
-      const isTarget = !!(m && game.phase === "navigate" && resolveSpot(m.target) === id);
+      const isTarget = !!(m && game.phase === "navigate" && resolveSpot(m.target) === id) ||
+        ((game.phase === "choose-first" || game.phase === "choose") && (id === "radio" || id === "crates"));
       btn.classList.toggle("target", isTarget);
       btn.classList.toggle("done", game.missions.some(function (x, i) {
         return game.doneFlags[i] && resolveSpot(x.target) === id;
@@ -733,6 +866,9 @@
 
   function isInteractTarget(id) {
     if (game.screen !== "play") return false;
+    if (game.phase === "choose" || game.phase === "choose-first") {
+      return id === "nilo" || id === "reed";
+    }
     if (game.phase !== "interact") return false;
     const m = mission();
     if (!m) return false;
@@ -740,6 +876,9 @@
     if (m.interact === "tap-npc") return id === m.npc;
     if (m.interact === "gather") return id === "simba" || id === "nilo" || id === "reed";
     if (m.interact === "arrive" || m.interact === "review-pick" || m.interact === "tap-prop") return id === "simba";
+    if (game.phase === "choose" || game.phase === "choose-first" || m.interact === "choose-ask") {
+      return id === "nilo" || id === "reed";
+    }
     return false;
   }
 
@@ -747,8 +886,14 @@
     if (game.walkTimer) return;
     game.walkTimer = setInterval(function () {
       game.walkFrame = (game.walkFrame % 4) + 1;
-      if (game.actors.simba.moving) applyActorPose("simba");
-      else stopWalkFrames();
+      let any = false;
+      ["simba", "nilo", "reed"].forEach(function (id) {
+        if (game.actors[id] && game.actors[id].moving) {
+          any = true;
+          applyActorPose(id);
+        }
+      });
+      if (!any) stopWalkFrames();
     }, 140);
   }
 
@@ -778,10 +923,8 @@
     }
     if (Math.abs(dx) > 0.6) a.facing = dx < 0 ? "left" : "right";
     a.moving = true;
-    if (id === "simba") {
-      a.pose = "walk";
-      startWalkFrames();
-    }
+    a.pose = "walk";
+    startWalkFrames();
     const dur = Math.min(2400, Math.max(650, dist * 28));
     const fromX = a.x;
     const fromY = a.y;
@@ -801,7 +944,7 @@
         a.moving = false;
         if (a.pose === "walk") a.pose = "idle";
         applyActorPose(id);
-        if (id === "simba") stopWalkFrames();
+        maybeStopWalkFrames();
         if (done) done();
       }
     }
@@ -835,10 +978,8 @@
     }
     if (Math.abs(dx) > 0.6) a.facing = dx < 0 ? "left" : "right";
     a.moving = true;
-    if (id === "simba") {
-      a.pose = "walk";
-      startWalkFrames();
-    }
+    a.pose = "walk";
+    startWalkFrames();
     const dur = Math.min(2400, Math.max(650, dist * 28));
     const fromX = a.x;
     const fromY = a.y;
@@ -858,11 +999,118 @@
         if (a.pose === "walk") a.pose = "idle";
         if (point.facing) a.facing = point.facing;
         applyActorPose(id);
-        if (id === "simba") stopWalkFrames();
+        maybeStopWalkFrames();
         if (done) done();
       }
     }
     requestAnimationFrame(step);
+  }
+
+  function maybeStopWalkFrames() {
+    const any = ["simba", "nilo", "reed"].some(function (id) {
+      return game.actors[id] && game.actors[id].moving;
+    });
+    if (!any) stopWalkFrames();
+  }
+
+  function popFx(text, x, y) {
+    const map = document.getElementById("game-map-wrap");
+    if (!map) return;
+    const el = document.createElement("div");
+    el.className = "game-fx-pop";
+    el.textContent = text;
+    el.style.left = (x == null ? 50 : x) + "%";
+    el.style.top = (y == null ? 55 : y) + "%";
+    map.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 850);
+  }
+
+  function radioChirp() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!game.audioCtx) game.audioCtx = new Ctx();
+      const ctx = game.audioCtx;
+      if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = 880;
+      g.gain.value = 0.045;
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start();
+      o.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+      o.stop(ctx.currentTime + 0.18);
+    } catch (e) {}
+  }
+
+  function faceEachOther(idA, idB) {
+    const a = game.actors[idA];
+    const b = game.actors[idB];
+    if (!a || !b) return;
+    const dx = b.x - a.x;
+    if (Math.abs(dx) > 0.4) {
+      a.facing = dx < 0 ? "left" : "right";
+      b.facing = dx < 0 ? "right" : "left";
+    }
+    applyActorPose(idA);
+    applyActorPose(idB);
+  }
+
+  function meetPoints(npcId) {
+    const a = game.actors.simba;
+    const b = game.actors[npcId];
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2;
+    const left = { x: Math.max(12, mx - 7), y: my, facing: "right" };
+    const right = { x: Math.min(88, mx + 7), y: my, facing: "left" };
+    if (a.x <= b.x) return { simba: left, npc: right };
+    return { simba: right, npc: left };
+  }
+
+  function walkToMeet(npcId, done) {
+    if (!game.actors[npcId]) { if (done) done(); return; }
+    const pts = meetPoints(npcId);
+    let left = 2;
+    function one() {
+      left -= 1;
+      if (left <= 0) {
+        faceEachOther("simba", npcId);
+        if (done) done();
+      }
+    }
+    walkActorToPoint("simba", pts.simba, one);
+    walkActorToPoint(npcId, pts.npc, one);
+  }
+
+  function startIdleGestures() {
+    if (game.idleTimer) return;
+    game.idleTimer = setInterval(function () {
+      if (game.screen !== "play") return;
+      if (game.phase !== "navigate" && game.phase !== "choose" && game.phase !== "choose-first") return;
+      const ids = ["nilo", "reed", "simba"];
+      const id = ids[Math.floor(Math.random() * ids.length)];
+      const a = game.actors[id];
+      if (!a || a.moving) return;
+      const pool = id === "nilo" ? ["radio", "wave", "idle"] : (id === "reed" ? ["wave", "idle"] : ["ready", "wave", "idle"]);
+      a.pose = pool[Math.floor(Math.random() * pool.length)];
+      applyActorPose(id);
+      setTimeout(function () {
+        if (!a.moving && (game.phase === "navigate" || game.phase === "choose" || game.phase === "choose-first")) {
+          a.pose = "idle";
+          applyActorPose(id);
+        }
+      }, 900);
+    }, 3800);
+  }
+
+  function stopIdleGestures() {
+    if (game.idleTimer) {
+      clearInterval(game.idleTimer);
+      game.idleTimer = 0;
+    }
   }
 
   function resetActorsHome() {
@@ -899,9 +1147,23 @@
     game.actors.simba.pose = "idle";
     game.actors.nilo.pose = "idle";
     game.actors.reed.pose = "idle";
+    const m0 = game.missions[index];
+    if (m0 && m0.chooseAsk && !game.wedAsked) {
+      game.phase = "choose";
+    }
+    if (isWedSample() && m0 && !m0.chooseAsk && game.wedAsked && m0.interact === "tap-self") {
+      const who = game.wedAsked;
+      m0.npc = who;
+      m0.target = who === "reed" ? "crates" : "radio";
+      m0.dialogue = [
+        { who: who, text: "我也问问你：How are you?" },
+        { who: who, text: "你可以这样回答：I'm fine, thank you." }
+      ];
+    }
     resetRecForMission();
     if (api && api.render) api.render();
     armHint();
+    startIdleGestures();
     if (!opts.keepPlaces) {
       const home = currentPhase().home;
       if (game.actors.nilo.spot !== resolveSpot(home.nilo)) walkTo("nilo", home.nilo);
@@ -909,23 +1171,41 @@
     }
   }
 
-  function arrivedAtTarget() {
+  function startTalk() {
     const m = mission();
     if (!m) return;
     game.phase = "talk";
     game.talkLine = 0;
     const npc = m.npc === "both" ? "nilo" : (m.npc || "nilo");
     if (game.actors[npc]) {
-      const dx = game.actors.simba.x - game.actors[npc].x;
-      game.actors[npc].facing = dx < 0 ? "left" : "right";
+      faceEachOther("simba", npc);
       game.actors[npc].pose = "talk";
-      game.actors.simba.facing = dx < 0 ? "right" : "left";
+      applyActorPose(npc);
     }
     hideHint();
     const api = S();
     if (api && api.render) api.render();
     speakLine();
     armHint();
+  }
+
+  function arrivedAtTarget() {
+    const m = mission();
+    if (!m) return;
+    if (m.gather) {
+      startTalk();
+      return;
+    }
+    const npc = (m.npc && m.npc !== "both") ? m.npc : null;
+    if (npc && game.actors[npc]) {
+      const dist = Math.hypot(game.actors.simba.x - game.actors[npc].x, game.actors.simba.y - game.actors[npc].y);
+      if (dist > 14) {
+        walkToMeet(npc, function () { startTalk(); });
+        return;
+      }
+      faceEachOther("simba", npc);
+    }
+    startTalk();
   }
 
   function maybeArrive(spotId) {
@@ -939,8 +1219,48 @@
     }
   }
 
+  function chooseTeammate(who) {
+    if (who !== "nilo" && who !== "reed") return;
+    radioChirp();
+    popFx(who === "nilo" ? "先找妮萝！" : "先找里德！", game.actors[who].x, game.actors[who].y - 10);
+    if (game.phase === "choose-first") {
+      game.wedFirst = who;
+      if (game.lesson) {
+        game.missions = buildWedMissions(game.lesson, who);
+        game.doneFlags = game.missions.map(function () { return false; });
+      }
+      beginMission(0, { keepPlaces: true });
+      const m = mission();
+      if (m && m.meet && (m.npc === who || m.npc === "both")) {
+        walkToMeet(m.npc === "both" ? who : m.npc, function () { arrivedAtTarget(); });
+      }
+      return;
+    }
+    if (game.phase === "choose") {
+      game.wedAsked = who;
+      const m = mission();
+      if (m) {
+        m.npc = who;
+        m.target = who === "reed" ? "crates" : "radio";
+        m.dialogue = [
+          { who: who, text: "问我吧，我听着呢。" },
+          { who: who, text: "跟我说：How are you?" }
+        ];
+      }
+      game.phase = "navigate";
+      const api = S();
+      if (api && api.render) api.render();
+      walkToMeet(who, function () { arrivedAtTarget(); });
+    }
+  }
+
   function goToSpot(spotId) {
     if (game.screen !== "play") return;
+    if (game.phase === "choose-first" || game.phase === "choose") {
+      const sid = resolveSpot(spotId);
+      if (sid === "radio") { chooseTeammate("nilo"); return; }
+      if (sid === "crates") { chooseTeammate("reed"); return; }
+    }
     if (game.actors.simba.moving) return;
     const api = S();
     if (api && api.getState && api.getState().recOn) return;
@@ -956,6 +1276,10 @@
     if (game.screen !== "play") return;
     const api = S();
     if (api && api.getState && api.getState().recOn) return;
+    if (game.phase === "choose-first" || game.phase === "choose") {
+      if (id === "nilo" || id === "reed") chooseTeammate(id);
+      return;
+    }
     if (game.phase === "interact") {
       tryInteract(id);
       return;
@@ -1279,7 +1603,17 @@
   function onRecResult(state) {
     if (game.screen !== "play" || game.phase !== "speak") return;
     if (state.recMsgKind === "ok" && !game.doneFlags[game.mission]) {
+      radioChirp();
+      popFx("★ 好！", game.actors.simba.x, Math.max(18, game.actors.simba.y - 10));
       markMissionSuccess();
+    } else if (state.recMsgKind === "err") {
+      const el = actorEl("simba");
+      if (el) {
+        el.classList.remove("shake");
+        void el.offsetWidth;
+        el.classList.add("shake");
+      }
+      popFx("再试一次", game.actors.simba.x, Math.max(18, game.actors.simba.y - 10));
     }
   }
 
@@ -1323,6 +1657,7 @@
   function leaveGameChrome() {
     cancelPlay();
     stopWalkFrames();
+    stopIdleGestures();
     clearHintTimer();
     const api = S();
     if (api && api.cancelRec) api.cancelRec();
@@ -1382,6 +1717,8 @@
     game.lastRecKind = "";
     game.quizOpts = null;
     game.pickFeedback = "";
+    game.wedFirst = "";
+    game.wedAsked = "";
     game.doneFlags = game.missions.map(function () { return false; });
     game.hubPhase = lesson.phase || 1;
     game.hubWeek = lesson.week || 1;
@@ -1410,6 +1747,7 @@
     if (api && api.cancelRec) api.cancelRec();
     cancelPlay();
     stopWalkFrames();
+    stopIdleGestures();
     clearHintTimer();
     document.body.classList.remove("today-open");
     document.body.classList.add("game-open");
@@ -1428,6 +1766,7 @@
     if (api && api.cancelRec) api.cancelRec();
     cancelPlay();
     stopWalkFrames();
+    stopIdleGestures();
     clearHintTimer();
     document.body.classList.remove("today-open");
     document.body.classList.add("game-open");
@@ -1519,6 +1858,10 @@
 
   function hudHtml() {
     const m = mission();
+    if (game.phase === "choose-first") {
+      return '<div class="game-hud"><div class="hud-row"><p class="mission-title">新互动试玩</p><span>0 / ' +
+        (game.missions.length || 5) + '</span></div><p class="goal">先选妮萝或里德，两人会走过来见面。</p>' + stampsHtml() + "</div>";
+    }
     if (!m) return "";
     const n = game.missions.length;
     const done = game.doneFlags.filter(Boolean).length;
@@ -1540,10 +1883,8 @@
     POSES[id].forEach(function (p) {
       html += '<img data-pose="' + p + '" src="' + poseSrc(id, p) + '" alt="">';
     });
-    if (id === "simba") {
-      for (let i = 1; i <= 4; i++) {
-        html += '<img data-pose="walk-' + i + '" src="images/game/simba-walk-' + i + '.webp" alt="">';
-      }
+    for (let i = 1; i <= 4; i++) {
+      html += '<img data-pose="walk-' + i + '" src="images/game/' + id + '-walk-' + i + '.webp" alt="">';
     }
     html += "</div></div></button>";
     return html;
@@ -1565,7 +1906,8 @@
       if (seen[key] && id !== (mission() && resolveSpot(mission().target))) return;
       seen[key] = 1;
       const m = mission();
-      const isTarget = (m && game.phase === "navigate" && resolveSpot(m.target) === id);
+      const isTarget = (m && game.phase === "navigate" && resolveSpot(m.target) === id) ||
+        ((game.phase === "choose-first" || game.phase === "choose") && (id === "radio" || id === "crates"));
       const hidden = game.screen === "play" && !shown[id] && !isTarget ? " hidden" : "";
       html += '<button type="button" class="game-spot' + (isTarget ? " target" : "") + hidden +
         '" data-act="game-spot-' + id +
@@ -1661,6 +2003,14 @@
       html += '<p class="phrase">' + esc(ph.en) + "</p>";
       html += '<p class="zh">' + (state.revealZh ? esc(ph.zh) : "正在听英语…") + "</p>";
       html += '<p class="cue">先听示范，也可以再听一遍。</p>';
+    } else if (game.phase === "choose-first" || game.phase === "choose") {
+      const first = game.phase === "choose-first";
+      html += '<p class="game-kicker">' + esc(first ? "新互动试玩" : ((m && m.titleZh) || "选一个队友")) + "</p>";
+      html += '<p class="game-goal-plain">' + esc(first ? "先找谁？点下面的人，或点地图上的队员。" : "想问候谁？选一个人，走过去问：How are you?") + "</p>";
+      html += '<div class="game-choice">';
+      html += '<button type="button" class="game-choice-btn" data-act="game-choose-nilo"><img src="images/game/nilo-portrait.webp" alt="妮萝"><span>' + (first ? "先找妮萝" : "问妮萝") + "</span></button>";
+      html += '<button type="button" class="game-choice-btn" data-act="game-choose-reed"><img src="images/game/reed-portrait.webp" alt="里德"><span>' + (first ? "先找里德" : "问里德") + "</span></button>";
+      html += "</div>";
     } else if (game.phase === "invite" || game.phase === "speak" || game.phase === "success") {
       html += '<p class="game-kicker">' + esc(m.titleZh) + "</p>";
       html += '<p class="phrase">' + esc(ph.en) + "</p>";
@@ -1698,6 +2048,7 @@
   function displayTitle(lesson) {
     if (!lesson) return "小队电台英语";
     if (lesson.id === "p1-w01-tue") return "小队集合";
+    if (lesson.id === "p1-w01-wed") return WED_SPECIAL.titleZh;
     return lesson.titleZh;
   }
 
@@ -1705,6 +2056,7 @@
     if (!lesson) return "";
     const typ = TYPE_ZH[lesson.type] || "";
     if (lesson.id === "p1-w01-tue") return "周二 · 小队集合 · " + phaseInfo(lesson.phase).titleZh;
+    if (lesson.id === "p1-w01-wed") return "周三 · 新互动试玩 · " + (typ || "日常任务");
     return "第 " + lesson.week + " 周 · " + (lesson.dayZh || DAY_ZH[lesson.day] || "") + " · " + typ;
   }
 
@@ -1718,7 +2070,7 @@
     const lesson = game.lesson;
     const phase = currentPhase();
     const title = displayTitle(lesson);
-    const intro = (lesson && lesson.id === "p1-w01-tue") ? TUE_SPECIAL.introZh : ((lesson && lesson.introZh) || "");
+    const intro = (lesson && lesson.id === "p1-w01-tue") ? TUE_SPECIAL.introZh : ((lesson && lesson.id === "p1-w01-wed") ? WED_SPECIAL.introZh : ((lesson && lesson.introZh) || ""));
     const n = game.missions.length;
     let html = bannerHtml();
     html += '<div class="game-wrap phase-' + (lesson && lesson.phase || 1) + '">';
@@ -1797,6 +2149,11 @@
       '<button type="button" class="icon-btn" data-act="parent">家长角</button>' +
       "</div></div>";
 
+    html += '<button type="button" class="game-sample-card" data-act="game-open-p1-w01-wed">';
+    html += '<img src="images/game/simba-portrait.webp" alt="辛巴">';
+    html += '<div><span class="tag">新互动试玩</span><strong>试玩新一天 · 认识小队</strong>';
+    html += "<span>走路见面、选择队友、更大的游戏画面</span></div></button>";
+
     html += '<div class="game-continue">';
     html += '<div class="cont-art"><img src="' + map + '" alt=""></div><div class="cont-body">';
     if (next) {
@@ -1839,7 +2196,7 @@
       html += '<button type="button" class="game-day type-' + esc(l.type) + (isDone ? " done" : "") +
         (isNext ? " next" : "") + '" data-act="game-open-' + esc(l.id) + '">';
       html += '<span class="dow">' + esc(l.dayZh) + "</span>";
-      html += '<span class="ttl">' + esc(l.id === "p1-w01-tue" ? "小队集合" : l.titleZh) + "</span>";
+      html += '<span class="ttl">' + esc(l.id === "p1-w01-tue" ? "小队集合" : (l.id === "p1-w01-wed" ? "认识小队（试玩）" : l.titleZh)) + "</span>";
       html += '<span class="tag">' + (isDone ? "已完成 ★" : esc(TYPE_ZH[l.type] || "开始")) + "</span>";
       html += "</button>";
     });
@@ -1889,12 +2246,11 @@
   function afterRender() {
     if (game.screen === "play" || game.screen === "done") placeAll();
     if (game.screen === "play") {
-      if (game.phase === "navigate" || game.phase === "interact" || game.phase === "invite") armHint();
+      if (game.phase === "navigate" || game.phase === "interact" || game.phase === "invite" || game.phase === "choose" || game.phase === "choose-first") armHint();
+      if (game.phase === "navigate" || game.phase === "choose" || game.phase === "choose-first") startIdleGestures();
       if (game.phase === "pick" || game.phase === "speak" || game.phase === "invite" || game.phase === "success") {
         const dock = document.getElementById("game-dock");
-        if (dock && dock.scrollIntoView) {
-          try { dock.scrollIntoView({ block: "end", behavior: "instant" }); } catch (e) { dock.scrollIntoView(false); }
-        }
+        if (dock) dock.scrollTop = 0;
       }
     }
   }
@@ -1914,7 +2270,21 @@
       return goParent();
     }
     if (act === "game-start") {
+      if (isWedSample() && !game.wedFirst) {
+        game.screen = "play";
+        game.phase = "choose-first";
+        game.mission = 0;
+        resetActorsHome();
+        if (api && api.render) api.render();
+        else { render(); afterRender(); }
+        startIdleGestures();
+        return true;
+      }
       beginMission(0);
+      return true;
+    }
+    if (act === "game-choose-nilo" || act === "game-choose-reed") {
+      chooseTeammate(act === "game-choose-nilo" ? "nilo" : "reed");
       return true;
     }
     if (act === "game-again") {
@@ -2046,7 +2416,17 @@
       sun: "p1-w01-sun",
       phase2: "p2-w14-mon",
       phase3: "p3-w27-mon",
-      phase4: "p4-w40-mon"
+      phase4: "p4-w40-mon",
+      choose: "p1-w01-wed",
+      walk: "p1-w01-wed",
+      talk: "p1-w01-wed",
+      record: "p1-w01-wed",
+      wed: "p1-w01-wed",
+      phone: "p1-w01-wed",
+      tablet: "p1-w01-wed",
+      brief: "p1-w01-wed",
+      success: "p1-w01-wed",
+      done: "p1-w01-wed"
     })[kind] || lessonId;
     const les = lessonById(id) || game.lesson;
     if (les) resetPlayState(les);
@@ -2085,6 +2465,36 @@
       game.screen = "done";
       game.phase = "done";
       game.doneFlags = game.missions.map(function () { return true; });
+    } else if (kind === "choose" || kind === "wed" || kind === "phone" || kind === "tablet") {
+      game.screen = "play";
+      game.mission = 0;
+      game.phase = "choose-first";
+      resetActorsHome();
+    } else if (kind === "walk") {
+      game.screen = "play";
+      game.mission = 0;
+      game.phase = "navigate";
+      resetActorsHome();
+      game.actors.simba.x = 44; game.actors.simba.y = 82; game.actors.simba.facing = "left"; game.actors.simba.moving = true; game.actors.simba.pose = "walk";
+      game.actors.nilo.x = 34; game.actors.nilo.y = 76; game.actors.nilo.facing = "right"; game.actors.nilo.moving = true; game.actors.nilo.pose = "walk";
+      game.walkFrame = 2;
+    } else if (kind === "talk") {
+      game.screen = "play";
+      game.mission = 0;
+      game.phase = "talk";
+      game.talkLine = 0;
+      resetActorsHome();
+      game.actors.simba.x = 40; game.actors.simba.y = 78; game.actors.simba.facing = "left"; game.actors.simba.pose = "idle";
+      game.actors.nilo.x = 26; game.actors.nilo.y = 76; game.actors.nilo.facing = "right"; game.actors.nilo.pose = "talk";
+    } else if (kind === "record") {
+      game.screen = "play";
+      game.mission = 0;
+      game.phase = "success";
+      game.doneFlags[0] = true;
+      game.celebrating = true;
+      resetActorsHome();
+      game.actors.simba.x = 40; game.actors.simba.y = 78; game.actors.simba.facing = "left"; game.actors.simba.pose = "thumbs";
+      game.actors.nilo.x = 26; game.actors.nilo.y = 76; game.actors.nilo.facing = "right"; game.actors.nilo.pose = "thumbs";
     } else if (kind === "phase2" || kind === "phase3" || kind === "phase4" || kind === "weekday" || kind === "tue" || kind === "map") {
       game.screen = "play";
       game.mission = 0;
