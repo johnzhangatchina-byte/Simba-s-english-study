@@ -7,7 +7,6 @@ const PRECACHE = [
   "./css/today.css",
   "./css/game.css",
   "./css/fps.css",
-  "./css/fps.css",
   "./js/app.js",
   "./js/today.js",
   "./js/game.js",
